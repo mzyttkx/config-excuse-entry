@@ -24,8 +24,8 @@ if (charCount < 1 || charCount > 300 || line.trim() === '') {
 
 // One line only: a stray newline would read as a second excuse, and
 // padding would blunt the confession, so refuse anything untrimmed.
-if (/[\r\n]/.test(line) || line.trim() !== line) {
-  console.error('line must be a single trimmed line');
+if (/[\r\n]/.test(line) || line.trim() !== line || / {2,}/.test(line)) {
+  console.error('line must be a single trimmed line with single spaces');
   process.exit(1);
 }
 
